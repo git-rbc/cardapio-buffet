@@ -874,8 +874,7 @@ const ITENS = [
   {id:'passport', g:'destilados', n:'Whisky Passport'},
   {id:'absolut',  g:'destilados', n:'Vodka Absolut', up:'No lugar da Smirnoff'},
   {id:'redlabel', g:'destilados', n:'Whisky Johnnie Walker Red Label', up:'No lugar do Passport'},
-  {id:'sanjo',    g:'espumante', n:'Espumante Sanjo', s:'Moscatel ou brut'},
-  {id:'perini',   g:'espumante', n:'Espumante Perini', s:'Moscatel ou brut', up:'No lugar do Sanjo'},
+  {id:'perini',   g:'espumante', n:'Espumante Perini', s:'Moscatel ou brut'},
   {id:'baly',     g:'espumante', n:'Energético Baly litro'},
   {id:'redbull',  g:'espumante', n:'Energético Red Bull', up:'No lugar do Baly'},
   {id:'drinks',   g:'junto', n:'Open Drinks Classic', curtoN:'Open Drinks Classic · 10 drinks',
@@ -900,7 +899,7 @@ const NIVEIS = [
   {id:'pacote3', nome:'Pacote 3', curtoNome:'Pacote 3', preco:'R$ 134,90', sub:'Entram os destilados',
    resumo:['Tudo do 2','+ vodka e whisky'], itensIds:[...BASE,'brahma','smirnoff','passport']},
   {id:'pacote4', nome:'Pacote 4', curtoNome:'Pacote 4', preco:'R$ 199,90', sub:'Espumante e energético',
-   resumo:['Tudo do 3','+ espumante','e energético'], itensIds:[...BASE,'brahma','smirnoff','passport','sanjo','baly']},
+   resumo:['Tudo do 3','+ espumante','e energético'], itensIds:[...BASE,'brahma','smirnoff','passport','perini','baly']},
   {id:'pacote5', nome:'Pacote 5', curtoNome:'Pacote 5', preco:'R$ 299,90', sub:'Marcas premium e drinks',
    resumo:['Marcas premium','+ Open Drinks','Classic'], itensIds:[...PREMIUM]},
   {id:'pacote6', nome:'Pacote 6', curtoNome:'Pacote 6', preco:'R$ 349,90', sub:'O mais completo',
@@ -935,7 +934,6 @@ const FOTO_ITEM = {
   redlabel: [['redlabel','Johnnie Walker Red Label','Whisky']],
   passport: [['passport','Whisky Passport','Whisky']],
   perini:   [['perini','Espumante Perini','Moscatel ou brut']],
-  sanjo:    [['sanjo','Espumante Sanjo','Moscatel ou brut']],
   redbull:  [['redbull','Red Bull','Energético']],
   baly:     [['baly','Energético Baly litro','Energético']],
   suco:     [['suco','Suco de laranja','Suco']],
@@ -944,7 +942,7 @@ const FOTO_ITEM = {
   agua:     [['agua','Água com e sem gás','Água']],
 };
 /* ordem no carrossel: o que o pacote tem de mais especial primeiro */
-const ORDEM_FOTOS = ['welcome','caipi','drinks','balcao','heineken','brahma','absolut','smirnoff','redlabel','passport','perini','sanjo','redbull','baly','suco','coca','guarana','agua'];
+const ORDEM_FOTOS = ['welcome','caipi','drinks','balcao','heineken','brahma','absolut','smirnoff','redlabel','passport','perini','redbull','baly','suco','coca','guarana','agua'];
 NIVEIS.forEach(nv=>{
   nv.fotos = [[F(nv.id), nv.nome + ' na bandeja', 'Tudo o que entra no pacote']]
     .concat(ORDEM_FOTOS.filter(id=>nv.itensIds.includes(id)).flatMap(id=>FOTO_ITEM[id].map(([f,c,t])=>[F(f),c,t])));
